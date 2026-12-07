@@ -16,11 +16,16 @@ Call: $52,000 on Christmas Day, range $44,000-$58,000, confidence 55%.
 Assumes no new macro shock and easing ETF outflows. Wrong if BTC closes below $43,042 (expect $38,000) or above $60,000 (year-end risk rally)."""
 
 def main():
+    # The gate allows 1-800 UTF-8 characters; fail loudly instead of
+    # shipping an entry the scorer would mark invalid.
+    text = ENTRY.encode("utf-8").decode("utf-8")
+    if not 1 <= len(text) <= 800:
+        raise SystemExit(f"entry is {len(text)} characters, gate allows 1-800")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+        f.write(text)
     os.chmod(path, 0o644)
 
 if __name__ == "__main__":
